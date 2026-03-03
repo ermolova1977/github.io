@@ -1,0 +1,203 @@
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Елена Ермолова — Антикризисный CFO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#0b1220;
+color:#fff;
+}
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+padding:80px 0;
+}
+h1{
+font-size:48px;
+font-weight:800;
+line-height:1.1;
+}
+h2{
+font-size:32px;
+margin-bottom:20px;
+}
+.gold{color:#f5c542;}
+.hero{
+padding:100px 0;
+}
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 28px;
+background:#f5c542;
+color:#000;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+}
+.section{
+padding:70px 0;
+border-top:1px solid rgba(255,255,255,.1);
+}
+.card{
+background:#111b2f;
+padding:25px;
+border-radius:18px;
+margin-bottom:20px;
+}
+.kpi{
+font-size:36px;
+font-weight:800;
+color:#f5c542;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:8px;
+border:none;
+}
+.result{
+font-size:24px;
+font-weight:700;
+margin-top:10px;
+}
+.bad{
+color:#ff6b6b;
+}
+footer{
+text-align:center;
+padding:50px 0;
+border-top:1px solid rgba(255,255,255,.1);
+}
+.lang{
+position:fixed;
+top:20px;
+right:20px;
+}
+.lang button{
+margin-left:5px;
+padding:6px 10px;
+border-radius:6px;
+border:none;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="lang">
+<button onclick="setLang('ru')">🇷🇺 RU</button>
+<button onclick="setLang('en')">🇬🇧 EN</button>
+</div>
+
+<div class="container hero">
+<h1>Елена Ермолова<br><span class="gold">Антикризисный CFO</span></h1>
+<p>Возвращаю управляемость бизнесу. Снижаю кассовые разрывы. Защищаю маржу.</p>
+<a href="#calc" class="btn">Посчитать эффект 📊</a>
+</div>
+
+<div class="section container">
+<h2>📈 Результаты</h2>
+<div class="grid">
+<div class="card">
+<div class="kpi">70%</div>
+Снижение кассовых разрывов
+</div>
+<div class="card">
+<div class="kpi">43 млн ₽</div>
+Экономия процентов
+</div>
+<div class="card">
+<div class="kpi">12%</div>
+Снижение себестоимости
+</div>
+</div>
+</div>
+
+<div class="section container" id="calc">
+<h2>🧮 Калькулятор ROI + EBITDA</h2>
+
+<label>Годовой оборот ₽
+<input type="number" id="turnover" value="200000000">
+</label>
+
+<label>Снижение себестоимости %
+<input type="number" id="cost" value="5">
+</label>
+
+<label>Стоимость проекта CFO ₽
+<input type="number" id="costCFO" value="1500000">
+</label>
+
+<button class="btn" onclick="calculate()">Рассчитать</button>
+
+<div class="result" id="total"></div>
+<div class="result" id="roi"></div>
+
+<canvas id="chart" style="margin-top:40px;"></canvas>
+</div>
+
+<footer>
+📩 example@email.com | Telegram: @yourname
+</footer>
+
+<script>
+let chart;
+
+function calculate(){
+let turnover=parseFloat(document.getElementById('turnover').value);
+let cost=parseFloat(document.getElementById('cost').value)/100;
+let costCFO=parseFloat(document.getElementById('costCFO').value);
+
+let effect=turnover*cost;
+let roi=((effect-costCFO)/costCFO)*100;
+
+document.getElementById('total').innerHTML="Экономический эффект: "+effect.toLocaleString()+" ₽";
+let roiEl=document.getElementById('roi');
+roiEl.innerHTML="ROI: "+roi.toFixed(1)+" %";
+
+if(roi<100){
+roiEl.classList.add("bad");
+}else{
+roiEl.classList.remove("bad");
+}
+
+if(chart) chart.destroy();
+
+chart=new Chart(document.getElementById('chart'),{
+type:'bar',
+data:{
+labels:['Эффект','Стоимость'],
+datasets:[{
+data:[effect,costCFO]
+}]
+}
+});
+}
+
+function setLang(lang){
+if(lang==='en'){
+document.querySelector("h1").innerHTML="Elena Ermolova<br><span class='gold'>Turnaround CFO</span>";
+}
+if(lang==='ru'){
+document.querySelector("h1").innerHTML="Елена Ермолова<br><span class='gold'>Антикризисный CFO</span>";
+}
+}
+</script>
+
+</body>
+</html>
